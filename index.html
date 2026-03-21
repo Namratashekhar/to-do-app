@@ -19,8 +19,25 @@
     
     <div class="new-todo-form-container">
         <input type="text" id="new-todo-input" placeholder="New ToDo Item" />
-        <button id="add-todo-button" onclick="addToDoItem()"> Add </button>
+        <button onclick="addToDoItem()"> Add </button>
     </div>
+
+    <div class="todo-list" id="todo-list"></div>
+
+    <script>
+        let TODO_ITEMS = JSON.parse(localStorage.getItem("todos")) || [] ;
+        const todoContainer = document.getElementById("todo-container");
+        
+        function loadToDoItems() { 
+            todoContainer.innerHTML = "";
+
+            for (let i = 0; i < TODO_ITOMS.length; i++) {
+
+                const currentItem = TODO_ITOMS[i];
+                todoContainer.innerHTML = todoContainer.innerHTML + `<div class="todo-item">${currentItem} <img</div>`
+            }
+        } 
+        </script>
     
 </body>
 </html>
