@@ -31,14 +31,22 @@
         function loadToDoItems() { 
             todoContainer.innerHTML = "";
 
-            for (let i = 0; i < TODO_ITOMS.length; i++) {
+            for (let i = 0; i < TODO_ITEMS.length; i++) {
 
-                const item = TODO_ITOMS[i];
+                const item = TODO_ITEMS[i];
                 todoContainer.innerHTML = todoContainer.innerHTML + `<div class="todo-item">${item} 
                     <button onclick = "deleteItem(${i})">Delete</button> </div>`;
             }
             localStorage.setItem("todos",JSON.stringify(TODO_ITEMS));
         } 
+
+        function addToDoItem() {
+            const input = document.getElementById("new-todo-input");
+            if (input.value === " ") return;
+            TODO_ITEMS.push(input.value);
+            input.value = " ";
+            loadToDoItems();
+        }
         </script>
     
 </body>
