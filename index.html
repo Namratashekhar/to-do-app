@@ -27,15 +27,17 @@
     <script>
         let TODO_ITEMS = JSON.parse(localStorage.getItem("todos")) || [] ;
         const todoContainer = document.getElementById("todo-container");
-        
+
         function loadToDoItems() { 
             todoContainer.innerHTML = "";
 
             for (let i = 0; i < TODO_ITOMS.length; i++) {
 
-                const currentItem = TODO_ITOMS[i];
-                todoContainer.innerHTML = todoContainer.innerHTML + `<div class="todo-item">${currentItem} <img</div>`
+                const item = TODO_ITOMS[i];
+                todoContainer.innerHTML = todoContainer.innerHTML + `<div class="todo-item">${item} 
+                    <button onclick = "deleteItem(${i})">Delete</button> </div>`;
             }
+            localStorage.setItem("todos",JSON.stringify(TODO_ITEMS));
         } 
         </script>
     
