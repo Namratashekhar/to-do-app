@@ -19,20 +19,30 @@
 
          .todo-item{
             border: 1px solid black;
-            margin: 10px;
+            margin:  10px 0;
             padding: 5px;
             border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             background-color: white;
         }
 
         .todo-container{
-            height: 200px;
+            width: 90%;
+            height: 300px;
+            margin: 20px auto;
             overflow-y: scroll;
         }
 
         #new-todo-input{
-            padding: 15px;
+            padding: 10px;
             border-radius: 5px;
+        }
+
+        #add-todo-btn{
+            padding: 8px;
+            cursor: pointer;
         }
 
           .new-todo-form-container{
@@ -53,7 +63,7 @@
     
     <div class="new-todo-form-container">
         <input type="text" id="new-todo-input" placeholder="New ToDo Item" />
-        <button onclick="addToDoItem()"> Add </button>
+        <button id="add-todo-btn"  onclick="addToDoItem()"> Add </button>
     </div>
 
     <div class="todo-list" id="todo-list"></div>
