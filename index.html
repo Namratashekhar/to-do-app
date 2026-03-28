@@ -12,6 +12,7 @@
         }
 
         .heading{
+            height: 20px;
             text-align: center;
             color: rgb(236, 41, 90);
             margin: 0;
@@ -28,6 +29,15 @@
             background-color: white;
         }
 
+        .delete-btn{
+            background: red;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
         .todo-container{
             width: 90%;
             height: 300px;
@@ -37,11 +47,18 @@
 
         #new-todo-input{
             padding: 10px;
+            width: 200px;
             border-radius: 5px;
+            border: none;
+            margin-right: 10px;
         }
 
         #add-todo-btn{
-            padding: 8px;
+            background: hsl(327, 45%, 72%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 15px;
             cursor: pointer;
         }
 
@@ -79,7 +96,7 @@
 
                 const item = TODO_ITEMS[i];
                 todoContainer.innerHTML = todoContainer.innerHTML + `<div class="todo-item">${item} 
-                    <button onclick = "deleteItem(${i})">Delete</button> </div>`;
+                    <button  class = "delete-btn" onclick = "deleteItem(${i})">Delete</button> </div>`;
             }
             localStorage.setItem("todos",JSON.stringify(TODO_ITEMS));
         } 
